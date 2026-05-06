@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Painel Expositivo da Reforma Curricular | PPGS/UFPE</title>
+  <style>
+    :root {
+      --ppgs-red-deep: #5c0d16;
+      --ppgs-red: #8f2030;
+      --ppgs-red-light: #d15a68;
+      --ppgs-white: #ffffff;
+      --ppgs-paper: #faf6f3;
+      --ppgs-black: #111111;
+      --ppgs-muted: #6d5b60;
+      --ppgs-border: rgba(92, 13, 22, 0.12);
+      --ppgs-shadow: 0 18px 48px rgba(17, 17, 17, 0.1);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      color: var(--ppgs-black);
+      background:
+        radial-gradient(circle at top left, rgba(209, 90, 104, 0.16), transparent 24%),
+        radial-gradient(circle at top right, rgba(92, 13, 22, 0.15), transparent 24%),
+        linear-gradient(180deg, #f8efec 0%, #fffaf7 40%, #f5efeb 100%);
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 44px 22px 24px;
+      background: linear-gradient(135deg, rgba(92, 13, 22, 0.98), rgba(143, 32, 48, 0.92));
+      color: var(--ppgs-white);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      top: -18vw;
+      right: -10vw;
+      width: 42vw;
+      height: 42vw;
+      border: 1px solid rgba(255,255,255,0.14);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(280px, 360px);
+      gap: 22px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 0.75rem;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.4rem, 5vw, 4.8rem);
+      line-height: 0.95;
+      max-width: 11ch;
+    }
+
+    .hero p {
+      max-width: 56ch;
+      margin: 14px 0 0;
+      color: rgba(255,255,255,0.84);
+      font-size: 0.98rem;
+      line-height: 1.55;
+    }
+
+    .hero-card {
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.16);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card h2 {
+      margin: 0 0 8px;
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: rgba(255,255,255,0.74);
+    }
+
+    .hero-card strong {
+      display: block;
+      font-size: 1.65rem;
+      line-height: 1;
+      margin-bottom: 10px;
+    }
+
+    .hero-stats {
+      display: grid;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .hero-stat {
+      padding: 12px 13px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .hero-stat span {
+      color: rgba(255,255,255,0.76);
+      font-size: 0.82rem;
+    }
+
+    .hero-stat strong {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    .page {
+      width: min(100%, 1320px);
+      margin: 0 auto;
+      padding: 24px 22px 40px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    .topbar h2 {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.8rem, 2.6vw, 2.8rem);
+      line-height: 0.95;
+      color: var(--ppgs-red-deep);
+    }
+
+    .topbar p {
+      margin: 8px 0 0;
+      color: var(--ppgs-muted);
+      max-width: 60ch;
+      line-height: 1.55;
+    }
+
+    .tabs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 8px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.78);
+      border: 1px solid var(--ppgs-border);
+      box-shadow: var(--ppgs-shadow);
+    }
+
+    .tab-btn {
+      border: none;
+      cursor: pointer;
+      border-radius: 14px;
+      padding: 11px 14px;
+      background: transparent;
+      color: var(--ppgs-muted);
+      font-weight: 600;
+      transition: transform 160ms ease, background 160ms ease, color 160ms ease;
+    }
+
+    .tab-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(180deg, var(--ppgs-red-light), var(--ppgs-red));
+      color: var(--ppgs-white);
+    }
+
+    .panel {
+      display: none;
+      background: rgba(255,255,255,0.84);
+      border: 1px solid var(--ppgs-border);
+      border-radius: 26px;
+      box-shadow: var(--ppgs-shadow);
+      backdrop-filter: blur(12px);
+      padding: 22px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h3 {
+      margin: 0 0 8px;
+      font-size: 1.1rem;
+      color: var(--ppgs-red-deep);
+    }
+
+    .panel-intro {
+      margin: 0 0 18px;
+      color: var(--ppgs-muted);
+      line-height: 1.55;
+      max-width: 70ch;
+    }
+
+    .flow-root {
+      display: grid;
+      gap: 12px;
+    }
+
+    .mindmap-root {
+      position: relative;
+    }
+
+    .flow-node {
+      border-radius: 18px;
+      border: 1px solid rgba(92,13,22,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(248,244,241,0.96));
+      overflow: hidden;
+    }
+
+    .flow-node summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+      color: var(--ppgs-red-deep);
+      font-weight: 600;
+    }
+
+    .flow-node summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .flow-node summary::after {
+      content: "+";
+      color: var(--ppgs-red);
+      font-size: 1.15rem;
+      flex: 0 0 auto;
+    }
+
+    .flow-node[open] summary::after {
+      content: "−";
+    }
+
+    .flow-node.central > summary {
+      background: linear-gradient(180deg, rgba(92,13,22,0.96), rgba(143,32,48,0.92));
+      color: var(--ppgs-white);
+    }
+
+    .flow-node.central > summary::after {
+      color: var(--ppgs-white);
+    }
+
+    .flow-body {
+      padding: 0 16px 16px;
+      color: var(--ppgs-muted);
+      line-height: 1.55;
+      font-size: 0.94rem;
+    }
+
+    .flow-branch {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+      padding-left: 18px;
+      border-left: 2px solid rgba(209, 90, 104, 0.22);
+    }
+
+    .flow-step {
+      position: relative;
+      border-radius: 14px;
+      padding: 12px 13px 12px 18px;
+      background: rgba(92,13,22,0.04);
+      border: 1px solid rgba(92,13,22,0.06);
+    }
+
+    .flow-step::before {
+      content: "";
+      position: absolute;
+      top: 18px;
+      left: -19px;
+      width: 18px;
+      height: 2px;
+      background: rgba(209, 90, 104, 0.28);
+    }
+
+    .flow-step::after {
+      content: "";
+      position: absolute;
+      top: 12px;
+      left: -8px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--ppgs-red-light);
+      box-shadow: 0 0 0 4px rgba(209, 90, 104, 0.12);
+    }
+
+    .flow-step strong {
+      display: block;
+      color: var(--ppgs-red-deep);
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+
+    .flow-step span {
+      color: var(--ppgs-muted);
+      font-size: 0.89rem;
+      line-height: 1.45;
+      display: block;
+    }
+
+    .flow-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 7px 9px;
+      border-radius: 999px;
+      background: rgba(92,13,22,0.06);
+      color: var(--ppgs-muted);
+      font-size: 0.78rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .info-card {
+      border-radius: 18px;
+      border: 1px solid rgba(92,13,22,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(249,245,243,0.98));
+      padding: 16px;
+    }
+
+    .info-card h4 {
+      margin: 0 0 8px;
+      color: var(--ppgs-red-deep);
+      font-size: 1rem;
+    }
+
+    .info-card p,
+    .info-card li {
+      color: var(--ppgs-muted);
+      line-height: 1.55;
+      font-size: 0.93rem;
+    }
+
+    .info-card ul {
+      margin: 0;
+      padding-left: 18px;
+    }
+
+    .kpi-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 0.92rem;
+    }
+
+    .kpi-table th,
+    .kpi-table td {
+      padding: 11px 10px;
+      text-align: left;
+      vertical-align: top;
+      border-top: 1px solid rgba(92,13,22,0.08);
+      color: var(--ppgs-muted);
+    }
+
+    .kpi-table th {
+      color: var(--ppgs-red-deep);
+      font-weight: 700;
+      background: rgba(92,13,22,0.04);
+    }
+
+    .lead-highlight {
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, rgba(92,13,22,0.08), rgba(209,90,104,0.1));
+      border: 1px solid rgba(92,13,22,0.08);
+      color: var(--ppgs-red-deep);
+    }
+
+    .lead-highlight strong {
+      display: block;
+      margin-bottom: 6px;
+      font-size: 1rem;
+    }
+
+    .vision-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .vision-node {
+      border-radius: 18px;
+      border: 1px solid rgba(92,13,22,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,244,241,0.98));
+      overflow: hidden;
+    }
+
+    .vision-node summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 16px;
+      color: var(--ppgs-red-deep);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .vision-node summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .vision-node summary::after {
+      content: "+";
+      color: var(--ppgs-red);
+      font-size: 1.15rem;
+      flex: 0 0 auto;
+    }
+
+    .vision-node[open] summary::after {
+      content: "−";
+    }
+
+    .vision-body {
+      padding: 0 16px 16px;
+    }
+
+    .syllabus-group {
+      display: grid;
+      gap: 12px;
+    }
+
+    .syllabus-note {
+      margin: 0 0 16px;
+      padding: 14px 16px;
+      border-radius: 16px;
+      background: rgba(92,13,22,0.05);
+      border: 1px solid rgba(92,13,22,0.08);
+      color: var(--ppgs-muted);
+      line-height: 1.55;
+      font-size: 0.93rem;
+    }
+
+    .syllabus-node {
+      border-radius: 18px;
+      border: 1px solid rgba(92,13,22,0.08);
+      background: linear-gradient(180deg, rgba(255,255,255,0.98), rgba(248,244,241,0.98));
+      overflow: hidden;
+    }
+
+    .syllabus-node summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 15px 16px;
+      color: var(--ppgs-red-deep);
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .syllabus-node summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .syllabus-node summary::after {
+      content: "+";
+      color: var(--ppgs-red);
+      font-size: 1.15rem;
+      flex: 0 0 auto;
+    }
+
+    .syllabus-node[open] summary::after {
+      content: "−";
+    }
+
+    .syllabus-body {
+      padding: 0 16px 16px;
+    }
+
+    .syllabus-card {
+      border-radius: 16px;
+      padding: 14px 15px;
+      background: rgba(255,255,255,0.88);
+      border: 1px solid rgba(92,13,22,0.08);
+    }
+
+    .syllabus-card + .syllabus-card {
+      margin-top: 10px;
+    }
+
+    .syllabus-card h4 {
+      margin: 0 0 6px;
+      color: var(--ppgs-red-deep);
+      font-size: 0.98rem;
+    }
+
+    .syllabus-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 0 0 10px;
+    }
+
+    .syllabus-card p {
+      margin: 0;
+      color: var(--ppgs-muted);
+      line-height: 1.55;
+      font-size: 0.92rem;
+    }
+
+    .footer-note {
+      width: min(100%, 1320px);
+      margin: 0 auto 30px;
+      padding: 0 22px;
+      color: var(--ppgs-muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+
+    @media (max-width: 1040px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      .hero {
+        padding: 34px 18px 20px;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page,
+      .footer-note {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <div>
+        <div class="eyebrow">PPGS / UFPE • Reforma Curricular</div>
+        <h1>Fluxos expositivos da nova matriz curricular</h1>
+        <p>
+          Painel de leitura sequencial da minuta de reforma curricular, com os
+          percursos de mestrado e doutorado, as regras de transição, os marcos
+          de qualificação e as normativas internas associadas.
+        </p>
+      </div>
+      <aside class="hero-card">
+        <h2>Leitura rápida</h2>
+        <strong>5 frentes de leitura</strong>
+        <span>Fluxos formativos, síntese da arquitetura curricular, regras de transição e quadro resumido das normativas.</span>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span>Créditos por nível</span>
+            <strong>26 em cada curso</strong>
+          </div>
+          <div class="hero-stat">
+            <span>Doutorado</span>
+            <strong>2 qualificações</strong>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </header>
+
+  <main class="page">
+    <div class="topbar">
+      <div>
+        <h2>Percursos formativos</h2>
+        <p>
+          Clique nas abas e etapas para abrir os desdobramentos da minuta.
+          Além dos percursos por semestre, o painel agora consolida exigências,
+          transição curricular, nivelamento e normativas internas propostas.
+        </p>
+      </div>
+      <div class="tabs" role="tablist" aria-label="Fluxos da reforma">
+        <button class="tab-btn active" data-panel="visao-geral">1. Visão</button>
+        <button class="tab-btn" data-panel="mestrado">2. Mestrado</button>
+        <button class="tab-btn" data-panel="doutorado-egresso">3. Doutorado • egresso do PPGS</button>
+        <button class="tab-btn" data-panel="doutorado-externo">4. Doutorado • vindo de outro PPG</button>
+        <button class="tab-btn" data-panel="disciplinas">5. Disciplinas e ementas</button>
+        <button class="tab-btn" data-panel="eletivas">6. Eletivas mapeadas</button>
+        <button class="tab-btn" data-panel="normativas">7. Normativas e transição</button>
+      </div>
+    </div>
+
+    <section id="panel-visao-geral" class="panel active">
+      <h3>Visão da reforma curricular</h3>
+      <p class="panel-intro">
+        A proposta reorganiza o currículo do PPGS/UFPE em torno do continuum
+        formativo, da pesquisa orientada por linhas temáticas e da regulação por
+        normativas internas aprovadas pelo Colegiado.
+      </p>
+      <div class="lead-highlight">
+        <strong>Núcleo estratégico</strong>
+        Ambos os níveis passam a operar com 26 créditos, reforço da vivência
+        presencial, foco em impacto científico e social, e maior flexibilidade
+        para detalhamento operacional por normativas internas.
+      </div>
+      <div class="vision-stack">
+        <details class="vision-node" open>
+          <summary>Objetivos centrais da reforma curricular</summary>
+          <div class="vision-body">
+            <div class="cards-grid">
+              <article class="info-card">
+                <h4>Reorganizar a formação</h4>
+                <ul>
+                  <li>Estruturar mestrado e doutorado sob lógica de continuum formativo.</li>
+                  <li>Reduzir fragmentação disciplinar e aproximar currículo, pesquisa e impacto social.</li>
+                  <li>Criar uma trilha mais legível e sequencial para integralização.</li>
+                </ul>
+              </article>
+              <article class="info-card">
+                <h4>Ganhar agilidade de gestão</h4>
+                <ul>
+                  <li>Transferir regras operacionais específicas para normativas internas do Colegiado.</li>
+                  <li>Permitir ajustes mais rápidos frente às exigências CAPES e institucionais.</li>
+                  <li>Padronizar marcos de qualificação, transição e aproveitamento.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </details>
+
+        <details class="vision-node" open>
+          <summary>Novo perfil formativo do programa</summary>
+          <div class="vision-body">
+            <div class="cards-grid">
+              <article class="info-card">
+                <h4>Perfil acadêmico esperado</h4>
+                <ul>
+                  <li>Discente com base teórico-metodológica mais integrada.</li>
+                  <li>Maior capacidade de construir trilha temática coerente com a pesquisa.</li>
+                  <li>Formação orientada por maturidade de projeto, qualificação e produção.</li>
+                </ul>
+              </article>
+              <article class="info-card">
+                <h4>Informações importantes do novo perfil</h4>
+                <ul>
+                  <li>Ênfase em pesquisa de impacto científico e social.</li>
+                  <li>Presencialidade reforçada por seminários obrigatórios e regras para PHEA.</li>
+                  <li>Flexibilidade com controle: mobilidade entre PPGs, nivelamento e aproveitamento regulados.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </details>
+      </div>
+
+      <div class="cards-grid" style="margin-top: 14px;">
+        <article class="info-card">
+          <h4>Arquitetura de créditos</h4>
+          <ul>
+            <li>Mestrado: 16 créditos obrigatórios, 8 eletivos e 2 em atividades complementares.</li>
+            <li>Doutorado: 8 créditos obrigatórios, 16 eletivos e 2 em atividades complementares.</li>
+            <li>Seminários de Sociologia I e II integram o primeiro ano, com 0 crédito e 30h cada.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h4>Qualificações do doutorado</h4>
+          <ul>
+            <li>Defesa do Projeto de Tese até o 18º mês.</li>
+            <li>Exame de Qualificação / Pré-Tese até o 36º mês.</li>
+            <li>Os dois marcos são cumulativos e vinculados ao percurso formativo.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h4>Vivência acadêmica e presencialidade</h4>
+          <ul>
+            <li>Seminários contam por frequência e são pré-requisito administrativo para bancas.</li>
+            <li>O PHEA é complementar, com predominância síncrona e vedação de oferta 100% remota.</li>
+            <li>A minuta fixa limite máximo de 70% da carga horária online.</li>
+          </ul>
+        </article>
+        <article class="info-card">
+          <h4>Transdisciplinaridade e nivelamento</h4>
+          <ul>
+            <li>Até 50% da carga eletiva pode ser cursada em outros PPGs, com validação prévia.</li>
+            <li>Ingressantes de outras áreas no doutorado podem cumprir nivelamento com base do mestrado.</li>
+            <li>Egressos do mestrado do PPGS podem solicitar aproveitamento de até 12 créditos.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-mestrado" class="panel">
+      <h3>Fluxograma do Mestrado</h3>
+      <p class="panel-intro">
+        Estrutura baseada em 16 créditos obrigatórios, 8 eletivos e 2 em
+        atividades complementares, distribuída em dois semestres com
+        seminários de sociologia como parte da vivência acadêmica, em leitura
+        de árvore sequencial expansível.
+      </p>
+      <div class="flow-root mindmap-root">
+        <details class="flow-node central" open>
+          <summary>Mestrado Acadêmico • mapa mental sequencial</summary>
+          <div class="flow-body">
+            Integralização em 26 créditos, com base teórico-metodológica comum,
+            seminário de dissertação, dois espaços eletivos e atividades
+            complementares.
+            <div class="flow-meta">
+              <span class="chip">16 obrigatórios</span>
+              <span class="chip">8 eletivos</span>
+              <span class="chip">2 atividades complementares</span>
+            </div>
+            <div class="flow-branch">
+              <details class="flow-node" open>
+                <summary>1º semestre</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Teoria Sociológica I</strong>
+                      <span>4 créditos / 60h • base teórica comum do curso.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Métodos Qualitativos em Pesquisa Social</strong>
+                      <span>4 créditos / 60h • base metodológica qualitativa.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Dissertação</strong>
+                      <span>4 créditos / 60h • maturação do projeto e organização da escrita.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Sociologia I</strong>
+                      <span>0 crédito / 30h • frequência e circulação de pesquisas.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>2º semestre</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Métodos Quantitativos em Pesquisa Social</strong>
+                      <span>4 créditos / 60h • base metodológica quantitativa.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Disciplina Eletiva I</strong>
+                      <span>4 créditos / 60h • aderência temática à linha de pesquisa.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Disciplina Eletiva II</strong>
+                      <span>4 créditos / 60h • aprofundamento temático complementar.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Sociologia II</strong>
+                      <span>0 crédito / 30h • continuidade da vivência acadêmica.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>Exigência transversal</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Atividades Complementares</strong>
+                      <span>2 créditos / 30 pontos • integralização obrigatória por barema antes da defesa.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="panel-doutorado-egresso" class="panel">
+      <h3>Fluxograma do Doutorado • aluno egresso do Mestrado do PPGS</h3>
+      <p class="panel-intro">
+        Percurso doutoral para quem já concluiu o mestrado no próprio PPGS/UFPE,
+        com possibilidade de aproveitamento de até 12 créditos da base eletiva e
+        metodológica, sem alcançar Teoria Sociológica II e Seminário Avançado de Tese,
+        em formato de árvore de decisões sequencial.
+      </p>
+      <div class="flow-root mindmap-root">
+        <details class="flow-node central" open>
+          <summary>Doutorado • egresso do Mestrado do PPGS • mapa mental</summary>
+          <div class="flow-body">
+            A lógica do continuum formativo reduz repetição de base já cumprida e
+            concentra o doutorado na tese, nas eletivas estratégicas, no eixo
+            metodológico avançado e na qualificação.
+            <div class="flow-meta">
+              <span class="chip">até 12 créditos aproveitáveis</span>
+              <span class="chip">Teoria II não aproveitável</span>
+              <span class="chip">Seminário Avançado de Tese não aproveitável</span>
+            </div>
+            <div class="flow-branch">
+              <details class="flow-node" open>
+                <summary>1º semestre</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Seminário Avançado de Tese</strong>
+                      <span>4 créditos / 60h • componente novo e central do percurso.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Disciplina Eletiva I</strong>
+                      <span>4 créditos / 60h • trilha temática do doutorado.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Métodos Avançados (Quali ou Quanti)</strong>
+                      <span>4 créditos / 60h • optativa obrigatória do eixo metodológico.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Sociologia I</strong>
+                      <span>0 crédito / 30h • frequência e integração acadêmica.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>2º semestre</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Teoria Sociológica II</strong>
+                      <span>4 créditos / 60h • componente obrigatório preservado fora do aproveitamento.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Métodos Avançados (Quali ou Quanti)</strong>
+                      <span>4 créditos / 60h • reaparece no fluxo para indicar que, a depender da trilha formativa, pode ser cursado neste semestre; se já tiver sido cumprido no 1º semestre, não precisa ser repetido no 2º.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Disciplina Eletiva II</strong>
+                      <span>4 créditos / 60h • continuidade da trilha temática.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Decisão de trilha metodológica</strong>
+                      <span>O percurso do discente define em qual semestre ficará a optativa obrigatória de métodos avançados, sempre respeitando a exigência de aprovação no eixo metodológico.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Disciplina Eletiva III</strong>
+                      <span>4 créditos / 60h • aprofundamento temático final.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Sociologia II</strong>
+                      <span>0 crédito / 30h • continuidade da vivência acadêmica.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>Regras de passagem e qualificação</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Aproveitamento de créditos</strong>
+                      <span>Até 12 créditos da base eletiva e metodológica do mestrado do PPGS podem compor a carga eletiva do doutorado.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Projeto de Tese</strong>
+                      <span>Defesa prevista até o 18º mês como primeira etapa de qualificação.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Exame de Qualificação / Pré-Tese</strong>
+                      <span>Homologação até o 36º mês, condicionada ao cumprimento do percurso e da exigência metodológica.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Atividades Complementares</strong>
+                      <span>2 créditos / 30 pontos • exigência obrigatória antes da etapa de qualificação ou defesa, conforme a minuta.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="panel-doutorado-externo" class="panel">
+      <h3>Fluxograma do Doutorado • aluno vindo de outro PPG</h3>
+      <p class="panel-intro">
+        Percurso doutoral para ingressante oriundo de outro PPG, sujeito a
+        nivelamento teórico-metodológico e à lógica de disciplinas do Programa,
+        sem o mesmo padrão de aproveitamento automático previsto para egressos do PPGS,
+        em formato de árvore de decisões sequencial.
+      </p>
+      <div class="flow-root mindmap-root">
+        <details class="flow-node central" open>
+          <summary>Doutorado • aluno vindo de outro PPG • mapa mental</summary>
+          <div class="flow-body">
+            O documento prevê nivelamento quando necessário, com disciplinas da
+            base do mestrado podendo ser cursadas como eletivas do doutorado sob
+            o formato de disciplinas do Programa.
+            <div class="flow-meta">
+              <span class="chip">nivelamento possível</span>
+              <span class="chip">disciplinas do Programa</span>
+              <span class="chip">decisão da seleção e da Comissão Gestora</span>
+            </div>
+            <div class="flow-branch">
+              <details class="flow-node" open>
+                <summary>Entrada e nivelamento</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Parecer da seleção</strong>
+                      <span>A comissão poderá indicar obrigatoriedade de nivelamento no ato da divulgação do resultado final.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Base do mestrado como apoio</strong>
+                      <span>Teoria Sociológica I ou disciplinas de métodos podem ser cursadas para sanar lacunas formativas.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Contagem no doutorado</strong>
+                      <span>Os créditos de nivelamento podem compor a base eletiva do doutorado sob o formato de disciplinas do Programa.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>1º semestre</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Seminário Avançado de Tese</strong>
+                      <span>4 créditos / 60h • componente obrigatório de estruturação da tese.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Eletiva I ou componente em nivelamento</strong>
+                      <span>Encaixe dependerá da decisão colegiada sobre a trajetória individual do discente.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Métodos Avançados (Quali ou Quanti)</strong>
+                      <span>4 créditos / 60h • eixo metodológico do doutorado.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Sociologia I</strong>
+                      <span>0 crédito / 30h • integração institucional e circulação de pesquisas.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>2º semestre</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Teoria Sociológica II</strong>
+                      <span>4 créditos / 60h • base teórica avançada do doutorado.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Métodos Avançados (Quali ou Quanti)</strong>
+                      <span>4 créditos / 60h • pode aparecer neste semestre a depender da trilha formativa; se tiver sido concluído no 1º semestre, não há necessidade de repeti-lo no 2º.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Disciplinas eletivas II e III</strong>
+                      <span>4 créditos / 60h cada • composição final dependerá da linha de pesquisa, do nivelamento e da trajetória anterior do discente.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Decisão de encaixe curricular</strong>
+                      <span>Nos casos com nivelamento ou outra organização da trilha, a distribuição entre eletivas e métodos avançados pode ser ajustada sem suprimir a exigência metodológica obrigatória.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Seminário de Sociologia II</strong>
+                      <span>0 crédito / 30h • continuidade da vivência acadêmica do Programa.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+
+              <details class="flow-node">
+                <summary>Regras de qualificação e integralização</summary>
+                <div class="flow-body">
+                  <div class="flow-branch">
+                    <div class="flow-step">
+                      <strong>Projeto de Tese</strong>
+                      <span>Primeiro marco cumulativo de qualificação, até o 18º mês.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Exame de Qualificação / Pré-Tese</strong>
+                      <span>Segundo marco cumulativo, até o 36º mês, condicionado ao percurso metodológico.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Atividades Complementares</strong>
+                      <span>2 créditos / 30 pontos • exigência obrigatória vinculada a produção e impacto.</span>
+                    </div>
+                    <div class="flow-step">
+                      <strong>Presencialidade obrigatória</strong>
+                      <span>Residência fora da RMR não afasta a exigência de comparecimento às atividades presenciais regulares.</span>
+                    </div>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="panel-normativas" class="panel">
+      <h3>Normativas internas e regras de transição</h3>
+      <p class="panel-intro">
+        Quadro sintético dos dispositivos operacionais que a minuta remete ao
+        âmbito do Colegiado, com impacto direto sobre integralização, migração
+        curricular, mobilidade e ensino híbrido.
+      </p>
+      <div class="cards-grid">
+        <article class="info-card">
+          <h4>Normativa 01/2026 • Atividades Complementares</h4>
+          <p>
+            Exige 2 créditos equivalentes a 30 pontos para autorização de
+            defesa, considerando produção científica, produtos técnicos,
+            difusão, gestão acadêmica e anais.
+          </p>
+          <table class="kpi-table">
+            <thead>
+              <tr>
+                <th>Categoria</th>
+                <th>Pontuação-base</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Artigo de alto impacto ou livro autoral qualificado</td>
+                <td>30 pontos</td>
+              </tr>
+              <tr>
+                <td>Produto técnico/tecnológico de alta inserção</td>
+                <td>20 pontos</td>
+              </tr>
+              <tr>
+                <td>Material didático, base de dados ou audiovisual de impacto</td>
+                <td>15 pontos</td>
+              </tr>
+              <tr>
+                <td>Artigo intermediário ou capítulo de livro com conselho científico</td>
+                <td>15 pontos</td>
+              </tr>
+              <tr>
+                <td>Gestão e engajamento acadêmico</td>
+                <td>10 pontos</td>
+              </tr>
+              <tr>
+                <td>Trabalho completo em anais</td>
+                <td>10 pontos, com teto de 10</td>
+              </tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="info-card">
+          <h4>Normativa 02/2026 • Transição curricular</h4>
+          <ul>
+            <li>Veteranos podem migrar para o novo currículo por requerimento formal.</li>
+            <li>Componentes já cursados serão aproveitados por matriz de equivalência expedida pela Coordenação.</li>
+            <li>Ficam dispensados dos 2 créditos complementares: mestrandos já no 3º semestre e doutorandos já no 5º semestre, na data de migração.</li>
+            <li>A isenção não reduz o mínimo institucional de 24 créditos em componentes curriculares.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h4>Normativa 03/2026 • Nivelamento e mobilidade</h4>
+          <ul>
+            <li>O nivelamento pode ser exigido para ingressantes do doutorado sem formação prévia na área.</li>
+            <li>Teoria Sociológica I ou Métodos de Pesquisa podem ser usados para sanar lacunas formativas.</li>
+            <li>Até 50% da carga eletiva pode ser cursada em outros PPGs stricto sensu, com validação prévia do orientador.</li>
+            <li>Egressos do mestrado do PPGS/UFPE podem solicitar aproveitamento de até 12 créditos.</li>
+          </ul>
+        </article>
+
+        <article class="info-card">
+          <h4>PHEA e salvaguardas de presencialidade</h4>
+          <ul>
+            <li>É vedada oferta 100% remota ou assíncrona.</li>
+            <li>O PHEA fica limitado a 70% da carga horária total da disciplina.</li>
+            <li>O uso planejado deve estar justificado no plano de ensino e aprovado pela Comissão Gestora.</li>
+            <li>Aulas síncronas online pontuais são admitidas em contingências climáticas extremas ou força maior.</li>
+            <li>Moradia fora da RMR não dispensa presença física nas atividades regulares.</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="panel-disciplinas" class="panel">
+      <h3>Disciplinas e ementas</h3>
+      <p class="panel-intro">
+        Aba de consulta rápida das disciplinas vinculadas ao painel, separando
+        mestrado e doutorado, com ementas localizadas nos arquivos curriculares
+        analisados e indicação explícita das lacunas documentais.
+      </p>
+      <div class="syllabus-note">
+        As ementas abaixo foram montadas a partir dos arquivos de componentes
+        obrigatórios e eletivos encontrados no pacote de documentos da reforma.
+        Quando a disciplina aparece na nova minuta, mas sua ementa específica
+        não foi localizada nesses arquivos, isso está sinalizado no próprio item.
+      </div>
+      <div class="syllabus-group">
+        <details class="syllabus-node" open>
+          <summary>Mestrado • componentes do fluxo principal</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Teoria Sociológica I</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-0901</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Principais paradigmas da sociologia clássica: origem, evolução, postulados, alcance, limitações e proposições fundamentais.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Métodos Qualitativos em Pesquisa Social</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1043</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Conhecimento e utilização de métodos e tratamentos de dados básicos de pesquisa social. Questionários, observação e entrevistas. Análises de conteúdo e de discursos.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Métodos Quantitativos em Pesquisa Social</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1042</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>O processo de pesquisa; codificação e categorização; correlação; Teste T; variância.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Seminário de Dissertação</h4>
+              <div class="syllabus-meta">
+                <span class="chip">Novo fluxo da minuta</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Ementa específica não localizada nos arquivos analisados. No painel, o componente foi tratado como espaço de maturação do projeto e organização da escrita, conforme a lógica da nova minuta.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Seminário de Sociologia I e II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1046</span>
+                <span class="chip">30h</span>
+                <span class="chip">0 crédito no novo fluxo</span>
+              </div>
+              <p>Apresentação de projetos, pesquisas em andamento e relatórios por alunos, professores e visitantes. Objetivo: difundir o conhecimento sociológico produzido no âmbito do Programa e fomentar a circulação das produções acadêmicas elaboradas no Brasil e no mundo.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="syllabus-node">
+          <summary>Doutorado • componentes do fluxo principal</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Teoria Sociológica II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-0902</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Estudo aprofundado de alguma teoria sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Métodos Avançados em Pesquisa Quantitativa</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1044</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Modelo de elaboração; Teste T; comparação de duas médias; análise de variância; regressão múltipla; cluster analysis; regressão logística.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Métodos Avançados em Pesquisa Qualitativa</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1045</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Princípios epistemológicos. Técnicas de coleta e análise. Métodos e tratamentos de dados qualitativos nas pesquisas sociais. Coleta e análises de texto e imagem.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Seminário Avançado de Tese</h4>
+              <div class="syllabus-meta">
+                <span class="chip">Novo fluxo da minuta</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Ementa específica não localizada nos arquivos analisados. A minuta o posiciona como componente novo e central de estruturação do percurso doutoral e da tese.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Seminário de Sociologia I e II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1046</span>
+                <span class="chip">30h</span>
+                <span class="chip">0 crédito no novo fluxo</span>
+              </div>
+              <p>Apresentação de projetos, pesquisas em andamento e relatórios por alunos, professores e visitantes. Objetivo: difundir o conhecimento sociológico produzido no âmbito do Programa e fomentar a circulação das produções acadêmicas elaboradas no Brasil e no mundo.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="syllabus-node">
+          <summary>Eletivas de referência para a nova matriz</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Pensamento Social no Brasil</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1058</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Análise da produção do conhecimento sobre a formação da sociedade brasileira e o Brasil contemporâneo a partir do estudo de interpretações clássicas e de seus debatedores, com ênfase nos grandes debates e polêmicas intelectuais e na relação entre teoria social, problemas sociológicos e interpretações do Brasil.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Educação e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-0984</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Educação e sociedade. Educação e reprodução das classes sociais. Neoliberalismo na educação. Educações, movimentos sociais e interseccionalidades. Políticas públicas e ensino de sociologia.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da Cultura</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-0956</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Introdução à sociologia da cultura. Cultura, modernidade e reificação. Autonomia da produção cultural e mercadorização; estilização da vida, distinção social e cultura de consumo; fronteiras culturais; mercado dos bens simbólicos, globalização e tradução; educação, indústrias culturais e culturas juvenis.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia Política</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-0954</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Temas da sociologia política: crise recente da democracia, avanço da extrema direita e guinada autoritária, com discussão sobre causas, consequências e possíveis resistências.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Trabalho</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-0989</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Debates teóricos e teórico-metodológicos sobre pesquisa sociológica com a classe trabalhadora, articulando discussão conceitual e estudos monográficos, com atenção a questões clássicas e contemporâneas de método.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Comunicação e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO-1014</span>
+                <span class="chip">60h</span>
+                <span class="chip">4 créditos</span>
+              </div>
+              <p>Diferentes abordagens da comunicação: Funcionalismo, Teoria Crítica e Estudos Culturais. Comunicação e mudança social: mundialização, representações sociais e processos simbólicos, identificação e reconhecimento social, simulacros e simulação.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section id="panel-eletivas" class="panel">
+      <h3>Eletivas mapeadas para o Programa</h3>
+      <p class="panel-intro">
+        Catálogo consolidado das eletivas localizadas no documento de
+        mapeamento por novas linhas de pesquisa, preservando códigos, cargas,
+        créditos e ementas registrados nos arquivos analisados.
+      </p>
+      <div class="syllabus-note">
+        Nesta base foram identificados 52 componentes eletivos mapeados para o
+        Programa. A organização abaixo segue o próprio documento de referência:
+        LP1, LP2, LP3 e componentes sem linha de pesquisa específica.
+      </div>
+      <div class="syllabus-group">
+        <details class="syllabus-node" open>
+          <summary>LP1 • Teoria social, cultura, educação e epistemologias críticas (15 componentes)</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Análise Institucional</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1031</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): A evolução e as bases teóricas do estudo interdisciplinar das instituições. O imaginário e o simbólico nos processos institucionais. A Dialética institucional na dinâmica da estabilidade e da mudança social. Análise institucional como método científico de pesquisa sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Arte e Política no Brasil</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1059</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Arte moderna e contemporânea no Brasil e a formulação de um projeto de arte nacional; arte como participação social; políticas culturais.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Comunicação e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1014</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Diferentes abordagens da comunicação: Funcionalismo, Teoria Crítica e Estudos Culturais. Comunicação e Mudança Social: mundialização, representações sociais e processos simbólicos, identificação e reconhecimento social, simulacros e simulação.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Educação e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0984</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Educação e Estrutura Social; educação como processo social; abordagens sociológicas clássicas e contemporâneas da sociologia da educação. EMENTA (2024): Educação e sociedade. Educação e reprodução das classes sociais. Neoliberalismo na educação. Educações, movimentos sociais e interseccionalidades. Políticas públicas e ensino de sociologia.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Pensamento Social no Brasil</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1058</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Análise da produção do conhecimento sobre a formação da sociedade brasileira e o Brasil contemporâneo a partir do estudo de interpretações clássicas e de seus debatedores. Ênfase nos grandes debates e polêmicas intelectuais que marcaram o final do século XIX, o século XX e suas leituras no presente. Relação entre teoria social, problemas sociológicos e interpretações do Brasil. EMENTA (2024): Pensamento social e relações raciais no Brasil.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Imaginário</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1000</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão sobre o sujeito a partir de uma representação complexa do social; elementos simbólicos e imaginários e sua relação com o real; o não-dito, a fantasia, o sintoma, o corpo imaginado.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Teoria e Epistemologia Feminista</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1053</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Feminismo Empirista; Teoria do Ponto de Vista Feminista (standpoint theory); Feminismo e pós-modernismo.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da América Latina</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1060</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Sociólogos latino-americanos. O pensamento social latino-americano. Globalização. Modernização. Diversidades econômicas, políticas e socioculturais. Movimentos sociais. Desigualdades. Políticas públicas. Cidadania. Tendências dominantes no campo sociológico latino-americano na atualidade. A produção sociológica de língua espanhola e a de língua portuguesa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da Arte</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1021</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Natureza social dos fenômenos artísticos: a estética e a obra de arte; teorias sociais da arte; fundamentos sócio-estéticos da arte moderna, da vanguarda e da neovanguarda no ocidente.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da Cultura</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0956</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de questões centrais estruturadoras das abordagens clássicas e contemporâneas do campo da Sociologia da Cultura. A ideia de cultura moderna vis-à-vis a cultura de massas. Condições de emergência de uma cultura pós-modernista. Processos sociais de produção, difusão e recepção da cultura EMENTA (2025): Introdução à sociologia da cultura. Cultura, modernidade e reificação. Autonomia da produção cultural x mercadorização; estilização da vida, distinção social e cultura de consumo; determinantes sociais do gosto e fronteiras culturais; mercado dos bens simbólicos, globalização e tradução; educação, indústrias culturais e culturas juvenis; circulação de conhecimentos, intelectuais e cultura material.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da Religião</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0962</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Introdução aos debates contemporâneos em sociologia da religião; secularização e misticismo na cena religiosa contemporânea; religião e modernidade; religião, esferas públicas e movimentos sociais; religião, cultura e política no Brasil.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia das Práticas Sociais</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1055</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão dos fundamentos teóricos da sociologia das práticas sociais e sua aplicação a fenômenos sociológicos relativos à cultura, às artes, ao corpo e aos esportes. EMENTA: Discutir o chamado Practice Turn nas ciências sociais. Serão abordadas suas origens filosóficas, bem como as diferentes correntes teóricas na sociologia contemporâneas agrupadas sob o rótulo de sociologia das práticas sociais. Além disso, debates sobre mentalismo vs. práticas sociais, indivíduo e sociedade, micro e macro abordagens, práticas corporais, habitus etc. Sociologia das práticas sociais – Da praxiologia à loucura...e de volta. EMENTA: O curso está estruturado em duas partes. Na primeira, exploraremos as principais lições analíticas legadas pelas abordagens praxiológicas na teoria social contemporânea. [...] Na segunda parte do curso, nos debruçaremos sobre uma literatura psicológica, psiquiátrica e filosófica acerca do tema das psicopatologias, com uma preocupação menos voltada ao exame crítico da validade das categorias psiquiátricas do que ao estudo atento das experiências vividas que tais categorias procuram (bem ou mal) retratar.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Conhecimento</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0959</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Principais abordagens teóricas à questão do conhecimento e sociedade. Sociologia fenomenológica. Sociologia do conhecimento moderno e da cultura brasileira.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Consumo</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1052</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Matrizes teóricas da sociologia da comunicação: Mass Communication Research, Teoria Crítica, Estudos Culturais, Estruturalismo. Conceitos fundamentais da sociologia da comunicação: ideologia, hegemonia, indústria cultural, representações sociais, discurso, poder simbólico. Formação e mudança dos sistemas de comunicação: imprensa, rádio, TV e internet. EMENTA: Estudo das práticas modernas de consumo com ênfase nos seguintes tópicos: cultura de consumo, estilização do consumo, estetização do consumo, moda, consumo e reconhecimento, consumo e identidade, publicidade, indústria cultural.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Avançados de Teoria Sociológica II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0994</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Estudo aprofundado de alguma teoria sociológica contemporânea. EMENTA: O curso propõe um estudo do debate modernismo-pós-modernismo pelo viés da estética e de que como esta influenciou a agenda sociológica ao longo dos últimos 100 anos.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="syllabus-node">
+          <summary>LP2 • Processos políticos, reprodução social e diferenças (14 componentes)</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Divisões Sociais</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1004</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Teorias clássicas e contemporâneas de classes e estratificação social; profissões, ocupações e estrutura ocupacional. Gênero e etnicidade. Desigualdade Sociais (2012) EMENTA: Teorias clássicas e contemporâneas de classes e estratificação social. Gênero e Etnicidade.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Gênero, Família e Poder</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1015</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Os princípios da organização social da família: tabu de incesto, consanguinidade e aliança, solidariedade e hierarquia, trocas e herança. Os autores clássicos e a família; a dinâmica da formação de famílias e grupos domésticos, ciclos de desenvolvimento, gênero e geração. Reciprocidade e a família como instância moral. A diversidade de arranjos domésticos e a demografia da família brasileira, latino-americana e mundial.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Ideologia e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0983</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Produção de representações e de sentidos como dimensão da práxis social.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Intervenção Sociológica</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1016</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Perspectivas psicossocial e sociológica; o sociólogo como facilitador da interação social; relação entre ciências sociais, moral e política; responsabilidades do trabalho intelectual em relação às políticas públicas.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Mudança Social</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0911</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Perspectivas clássicas e contemporâneas da mudança social.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Políticas Públicas</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0991</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Concepções de Estado e Desenvolvimento e suas Implicações para as Políticas Públicas. O Processo de Políticas Públicas. A avaliação de Políticas Públicas.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Crime</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1057</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA: Abordagens teóricas clássicas em Sociologia do Crime: Escola Clássica, Escola Positiva. Abordagens Contemporâneas em Sociologia do Crime: Escola de Chicago, Teorias da Anomia, Teorias Subculturais, Teorias da Etiquetação, Teoria do Controle, Teorias da Escolha, abordagens integradas; Crime e Divisões Sociais: classes sociais, gênero, idade/geração e etnia; Estatísticas criminais: uso e limitações; Mídia e Crime; Narcotráfico e Crime Organizado; Crime e Prisão; políticas de prevenção e controle do crime e da violência; tendências atuais nas investigações sociológicas sobre crime; Conexões com a Antropologia do Crime e a Ciência Política.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Desenvolvimento</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0957</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Conceitos básicos relacionados ao desenvolvimento: evolução, progresso e mudança social. As concepções de desenvolvimento e subdesenvolvimento. Teorias sociológicas clássicas e contemporâneas do desenvolvimento e subdesenvolvimento. O debate sobre a intervenção do Estado no desenvolvimento. Desafios atuais do desenvolvimento: a questão ecológica, o desenvolvimento humano, desenvolvimento local e globalização. Sociologia do Desenvolvimento: mulheres, gênero e desenvolvimento EMENTA (2012): O que é desenvolvimento. Mulheres e desenvolvimento. Gênero e desenvolvimento. Mulheres e gênero: o vocabulário do desenvolvimento. Os números do desenvolvimento</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia dos Esportes</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1054</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Teorias sociológicas do esporte; mercantilização dos esportes; torcida e violência; participação feminina nos esportes; globalização; esporte e identidade nacional.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia Econômica</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1022</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA: Políticas de reforma do Estado; flexibilização produtiva; globalização; reterritorialização; "redescoberta" da sociedade civil, ONG's.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia Política</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0954</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Impacto da globalização sobre o Estado Nacional; relação do Estado com estruturas sociais e políticas locais; transformações planetárias e mobilizações locais; sociedade civil mundial; políticas de descentralização; esfera pública, ação estatal e sociedade civil. Sociologia Política: para uma sociologia do totalitarismo EMENTA (2017): Produzir discussão geral sobre o fenômeno do totalitarismo. Sociologia do totalitarismo. Fascismo, nazismo, comunismo, fundamentalismo e lógica totalitária. EMENTA (2023): Temas da Sociologia política: A crise recente da democracia, o avanço da extrema direita e a guinada autoritária: causas, consequências e possíveis resistências.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Saúde, Cultura e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1007</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Saúde na perspectiva histórica e epistemológica; Políticas de saúde na contemporaneidade; Saúde, sociedade e redes sociais: entre a teoria e a prática. Sociologia da Saúde e da Medicina EMENTA: O campo de estudos da Sociologia da Saúde, da Doença e da medicina. O processo saúde/doença. Saúde e mercantilização da vida cotidiana. Os determinantes sociais da saúde e da doença. As configurações estruturais do sistema de saúde brasileiro.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da Família</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0961</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): A família como instituição social. Famílias, identidades e sociabilidades. Estado, políticas públicas e arranjos familiares.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Corpo</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1056</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Aportes teóricos básicos que subsidiem a discussão sociológica do corpo no contexto das transformações técnicas, políticas e econômicas que caracterizam a modernidade.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="syllabus-node">
+          <summary>LP3 • Natureza, territorialidades e trabalho (7 componentes)</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Profissões e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1027</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): A problemática das profissões na perspectiva da Sociologia das Profissões. Alguns estudos internacionais e brasileiros, destacando pesquisas sobre a profissionalização de profissões específicas.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia do Trabalho</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0989</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Trabalho e sociedade. A reestruturação produtiva e seus impactos. As novas formas de gestão da mão-de-obra. A crise da ação sindical em face das transformações no mundo do trabalho. Para uma sociologia da classe trabalhadora –debates teórico-metodológicos (2025) EMENTA: Esta disciplina tem por objetivo apresentar debates teóricos ou teórico-metodológicos concernentes à pesquisa sociológica com a classe trabalhadora. Isso se dará em dois movimentos: através da exploração de bibliografia propriamente conceitual ou teórica; e através de estudos monográficos, dissecados em seus arcabouços teórico-metodológicos. Propõe-se o manejo de questões clássicas e contemporâneas de método (entendido em suas dimensões ontológica, epistemológica, teórica) que se apresentam a uma sociologia da classe trabalhadora.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia Rural</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0913</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Concepção e processos de desenvolvimento do meio rural; natureza e formas de vida social no espaço rural. Mundo rural na atualidade como espaço singular e atores coletivos; O mundo rural na formação da sociedade brasileira. Campesinato e agricultura familiar no Brasil.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia Urbana</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0964</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Problemas urbanos contemporâneos - Metropolização. Ecologia e urbanização.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tecnologia e Sociedade</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1020</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Padrão tecnológico informal; significado epistemológico e político da "virada cibernética". EMENTA: Oferecer uma visão panorâmica tanto de temas clássicos que compõem a sociologia da técnica, como de alguns temas centrais no campo das transformações operadas a partir da emergência das novas tecnologias de informação e comunicação, além de seu impacto nas ciências da vida.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia da Agricultura</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0999</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Sociologia da Agricultura e dos Alimentos. Relações entre agricultura e sociedade. Globalização dos sistemas agroalimentares. Transformações recentes no mundo do trabalho e no consumo; formas de dominação e estratégias de resistência dos atores sociais em distintos contextos agrários, enfatizando situações brasileiras e latino-americanas.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Sociologia das Organizações</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0955</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Fundamentos teóricos clássicos e posições contemporâneas. Dinâmica interna das organizações e sua interação com o ambiente.</p>
+            </div>
+          </div>
+        </details>
+
+        <details class="syllabus-node">
+          <summary>SLPE • Sem linha de pesquisa específica (16 componentes)</summary>
+          <div class="syllabus-body">
+            <div class="syllabus-card">
+              <h4>Estágio Docência I – Mestrado</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1033</span>
+                <span class="chip">30h</span>
+                <span class="chip">02 créditos</span>
+              </div>
+              <p>EMENTA (2008): Compartilhamento de exercício da docência na graduação incluindo composição do programa, definição de objetivos, metodologia e bibliografia, sob supervisão direta de Professor do Programa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Estágio Docência II – Doutorado</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1035</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Compartilhamento de exercício da docência na graduação incluindo composição do programa, definição de objetivos, metodologia e bibliografia, sob supervisão direta de Professor do Programa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Teoria Sociológica II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0902</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Estudo aprofundado de alguma teoria sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Leitura Dirigida I</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1034</span>
+                <span class="chip">15h</span>
+                <span class="chip">01 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de textos de uma área específica do conhecimento.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Leitura Dirigida II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1039</span>
+                <span class="chip">30h</span>
+                <span class="chip">02 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de textos de uma área específica do conhecimento.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Leitura Dirigida III</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1040</span>
+                <span class="chip">45h</span>
+                <span class="chip">03 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de textos de uma área específica do conhecimento.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Leitura Dirigida IV</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1041</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA: (2008): Discussão de textos de uma área específica do conhecimento.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais de Pesquisa</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 0922</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Aprofundamento de aspectos teóricos-metodológicos de pesquisa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais de Pesquisa I</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1049</span>
+                <span class="chip">15h</span>
+                <span class="chip">01 créditos</span>
+              </div>
+              <p>EMENTA (2008): Aprofundamento de aspectos teóricos-metodológicos de pesquisa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais de Pesquisa II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1050</span>
+                <span class="chip">30h</span>
+                <span class="chip">02 créditos</span>
+              </div>
+              <p>EMENTA (2008): Aprofundamento de aspectos teóricos-metodológicos de pesquisa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais de Pesquisa III</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1051</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Aprofundamento de aspectos teóricos-metodológicos de pesquisa.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais em Sociologia I</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1011</span>
+                <span class="chip">15h</span>
+                <span class="chip">01 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de temas específicos da teoria sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais em Sociologia II</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1036</span>
+                <span class="chip">30h</span>
+                <span class="chip">02 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de temas específicos da teoria sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais em Sociologia III</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1047</span>
+                <span class="chip">30h</span>
+                <span class="chip">02 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de temas específicos da teoria sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais em Sociologia IV</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1038</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de temas específicos da teoria sociológica.</p>
+            </div>
+            <div class="syllabus-card">
+              <h4>Tópicos Especiais em Sociologia V</h4>
+              <div class="syllabus-meta">
+                <span class="chip">CSO – 1048</span>
+                <span class="chip">60h</span>
+                <span class="chip">04 créditos</span>
+              </div>
+              <p>EMENTA (2008): Discussão de temas específicos da teoria sociológica.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <div class="footer-note">
+    Este painel é expositivo e foi reorganizado para refletir a minuta de
+    27.03.2026, incluindo percursos formativos, marcos de qualificação,
+    transição curricular e síntese das normativas internas propostas.
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll(".tab-btn");
+    const panels = document.querySelectorAll(".panel");
+
+    buttons.forEach((button) => {
+      button.addEventListener("click", () => {
+        const target = button.dataset.panel;
+        buttons.forEach((node) => node.classList.toggle("active", node === button));
+        panels.forEach((panel) => {
+          panel.classList.toggle("active", panel.id === `panel-${target}`);
+        });
+      });
+    });
+  </script>
+</body>
+</html>
